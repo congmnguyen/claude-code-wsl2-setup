@@ -31,6 +31,43 @@ needed just to test this preference.
 To undo, restore the previous values of the attribution fields you changed. If
 those fields did not exist before, remove only those fields to use the defaults.
 
+## Disable auto memory
+
+By default Claude Code saves notes from past sessions under
+`~/.claude/projects/<project>/memory/` (`MEMORY.md` and topic files) and loads them
+into later sessions. Stale or task-specific notes can pollute context and conflict
+with current code. To disable auto memory globally, merge the following into
+`~/.claude/settings.json` (preserving unrelated `env` entries and other settings):
+
+```json
+{
+  "autoMemoryEnabled": false,
+  "env": {
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"
+  }
+}
+```
+
+`autoMemoryEnabled: false` disables auto memory in settings (it can also be set per
+repository in `.claude/settings.json`), and `CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1"`
+enforces it across sessions. Neither key affects `CLAUDE.md` or `AGENTS.md`
+instruction files.
+
+Disabling auto memory stops new reads and writes, but does not remove existing
+notes on disk. To clear previously saved auto-memory files as well:
+
+```bash
+rm -rf ~/.claude/projects/*/memory
+```
+
+### Verify and turn back on
+
+Parse the edited file with `jq empty ~/.claude/settings.json`, restart Claude Code,
+and run `/memory` to confirm auto memory is off.
+
+To undo, remove `autoMemoryEnabled` and `env.CLAUDE_CODE_DISABLE_AUTO_MEMORY` (or
+restore their previous values) and restart Claude Code.
+
 ## Optional: Code Mode (experimental)
 
 Code Mode changes how Claude calls tools. Instead of requesting each Bash, Read, or
