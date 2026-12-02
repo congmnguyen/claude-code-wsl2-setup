@@ -154,7 +154,8 @@ else
   elif [[ -n $screenshot_events ]]; then
     warn "Claude hooks run wsl-screenshot-cli ($screenshot_events); this setup uses the systemd service instead"
   fi
-  lsp=$(jq -r '[(.enabledPlugins? // {}) | to_entries[] | select(.value == true and (.key | test("-lsp@")))
+  lsp=$(jq -r '[(.enabledPlugins? // {}) | to_entries[]
+    | select(.value == true and ((.key | test("-lsp@")) or .key == "astral@astral-sh"))
     | .key | sub("@.*"; "")] | join(", ")' "$settings" 2>/dev/null)
   if [[ -n $lsp ]]; then
     info "LSP plugins enabled: $lsp"
@@ -251,7 +252,7 @@ else
 fi
 
 section "Language servers"
-for server in typescript-language-server pyright-langserver gopls rust-analyzer; do
+for server in typescript-language-server ty uvx gopls rust-analyzer; do
   if have "$server"; then
     info "$server: $(command -v "$server")"
   else

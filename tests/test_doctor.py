@@ -45,6 +45,19 @@ class DoctorTests(unittest.TestCase):
         self.assertIn('ok    claude-notify: matches bin/claude-notify', output)
         self.assertIn('No problems found.', output)
 
+    def test_reports_astral_ty_lsp_plugin_and_servers(self):
+        shutil.copy(ROOT / 'bin/claude-notify', self.home / 'bin/claude-notify')
+        self.write('.claude/settings.json', json.dumps({
+            'enabledPlugins': {
+                'astral@astral-sh': True,
+                'rust-analyzer-lsp@claude-plugins-official': True,
+            },
+        }))
+        output = self.doctor(0)
+        self.assertIn('info  LSP plugins enabled: astral, rust-analyzer-lsp', output)
+        self.assertIn('info  ty: not found', output)
+        self.assertIn('info  uvx: not found', output)
+
     def test_reports_known_setup_mistakes_without_writing(self):
         self.write('bin/claude-notify', '#!/bin/sh\nmessage=$(printf %s "$2" | sed "s/\'/\'\'/g")\n', 0o755)
         self.write('.claude/statusline-command.sh', '#!/bin/sh\necho old\n')

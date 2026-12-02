@@ -96,6 +96,7 @@ WSL2:
 | [Figma Desktop MCP](mcp-setup.md) | Mirrored networking requirement (2026-10-15) | `/mcp` connects with mirrored networking |
 | [Code Mode](settings.md#optional-code-mode-experimental) | Section added from the official documentation (2026-11-19) | The session starts in Code Mode with the LSP plugins enabled, and a `Notification` balloon still fires |
 | [Disable auto memory](settings.md#disable-auto-memory) | Section added (2026-12-01) | `/memory` shows auto memory is off after restarting Claude Code |
+| [LSP](lsp-setup.md) | Replaced Pyright with Astral's `ty` via `astral@astral-sh` and `uvx` (2026-12-02) | `uvx ty@latest --version` runs, `/plugin` shows `astral@astral-sh` enabled, and Claude navigates to a Python definition via LSP |
 
 After testing a guide on WSL2, add a line below with the date, the guides, and the
 Windows, WSL, distro, terminal, and Claude Code versions. `bash scripts/doctor.sh`
